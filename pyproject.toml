@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=64", "setuptools-scm>=8", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "karastools"
+description = "Karas Tools 🐟"
+readme = "README.md"
+dynamic = ["version"]
+dependencies = ["requests"]
+
+[project.optional-dependencies]
+dev = ["yapf", "isort"]
+tools = ["Flask", "tabulate"]
+
+[project.scripts]
+gdebus = "karastools.tools.gdebus:main"
+
+[tool.isort]
+indent = 4
+line_length = 120
+
+[tool.yapf]
+column_limit = 120
+
+[tool.setuptools.package-dir]
+karastools = "src"
+
+[tool.setuptools_scm]

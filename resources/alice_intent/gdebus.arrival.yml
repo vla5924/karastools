@@ -1,0 +1,15 @@
+root:
+    %lemma
+    (когда | во сколько) (приедет | подъедет | прибудет) $RouteName ((на | к) (остановку)? $StationName)?
+
+$RouteName:
+    ((а | т | э | трамвай)? $YANDEX.NUMBER) | ($YANDEX.NUMBER (автобус | маршрутка | электробус | трамвай | троллейбус))
+
+$StationName:
+    .+
+
+slots:
+    route:
+        source: $RouteName
+    station:
+        source: $StationName
