@@ -6,6 +6,11 @@ services:
       context: ..
       dockerfile: docker/Dockerfile
     restart: unless-stopped
+    environment:
+      OPENAI_ENDPOINT: ${OPENAI_ENDPOINT:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+      OPENAI_HISTORY_LENGTH: ${OPENAI_HISTORY_LENGTH:-10}
     expose:
       - "5924"
     ports:

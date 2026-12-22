@@ -19,7 +19,7 @@ Top-level request fields documented for the protocol:
 - `state`: persisted session, user, and application state.
 - `version`: protocol version, currently `1.0`.
 
-For ordinary speech input, `request.original_utterance` contains the original user utterance. The current echo implementation uses it directly and does not yet consume `request.nlu.intents`.
+For ordinary speech input, `request.original_utterance` contains the original user utterance. The current dialog implementation uses it as the LLM user message and does not yet consume `request.nlu.intents`.
 
 ## Response
 
@@ -41,7 +41,7 @@ A minimal continuing-session response has this shape:
 - `response.end_session` is a required Boolean. `false` keeps the session open; `true` closes it.
 - Optional top-level state fields include `session_state`, `user_state_update`, and `application_state`.
 
-Karas additionally echoes the request's top-level `session` and `version`. It returns JSON through Flask with HTTP `200`. The response's `response.text` is the original utterance; if that value is empty or missing, it replies `Я echo-bot, повторяю за тобой`.
+Karas additionally echoes the request's top-level `session` and `version`. It returns JSON through Flask with HTTP `200`. The response's `response.text` contains the configured OpenAI-compatible assistant's answer, limited to 1024 characters. A new session with an empty utterance receives a greeting; other empty utterances receive a clarification prompt. Provider failures return a Russian apology as a valid Alice response. See `docs/llm-integration.md`.
 
 ## Security and validation boundary
 

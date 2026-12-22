@@ -4,9 +4,10 @@ import json
 from datetime import datetime
 import os
 
-from karastools.alice import echo
+from karastools.alice.dialog import Dialog
 
 app = Flask(__name__)
+dialog = Dialog()
 
 
 @app.route('/post', methods=['POST'])
@@ -26,7 +27,7 @@ def main():
     except:
         pass
     ## Заполняем необходимую информацию
-    echo.handle_dialog(response, request.json)
+    dialog.handle_dialog(response, request.json)
     return json.dumps(response)
 
 

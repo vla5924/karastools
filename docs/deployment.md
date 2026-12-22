@@ -2,7 +2,7 @@
 
 ## Components
 
-- `karas`: the existing Flask echo webhook, listening on container port `5924`.
+- `karas`: the existing Flask webhook, listening on container port `5924`.
 - `cloudpub`: the outbound tunnel that makes the bot reachable through Cloudpub's HTTPS endpoint.
 - `cloudpub_config`: a persistent volume mounted at `/home/cloudpub` for the agent configuration and cache.
 
@@ -69,9 +69,9 @@ https://<your-domain>/post
 
 If the custom domain is not configured yet, use the generated Cloudpub HTTPS publication URL with `/post` appended for initial testing.
 
-## Local echo test
+## Local webhook test
 
-This request exercises the bot without Cloudpub credentials:
+This new-session request exercises the bot without Cloudpub or an LLM request:
 
 ```sh
 curl --fail-with-body --silent --show-error \
@@ -100,12 +100,14 @@ curl --fail-with-body --silent --show-error \
 Expected response properties:
 
 - HTTP status `200`.
-- `response.text` is `привет`.
+- `response.text` is the Karas greeting.
 - `response.end_session` is `false`.
 - Top-level `version` is `1.0`.
 - Top-level `session` matches the submitted session.
 
 After Cloudpub is configured, send the same POST request to the public HTTPS URL with `/post` appended. A public GET request returns `405 Method Not Allowed` because the application accepts only POST; this can still confirm tunnel connectivity.
+
+To exercise an actual assistant response, set `request.original_utterance` and `request.command` to a non-empty question and set `session.new` to `false`. This sends the message and recent context to your configured provider. See `docs/llm-integration.md` for `OPENAI_*` settings, history behavior, and error handling.
 
 The application currently writes timestamped request JSON files below Flask's instance directory. These files live inside the container and are removed when that container is replaced; they are not retained in a volume.
 
