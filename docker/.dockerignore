@@ -1,0 +1,13 @@
+.git
+.gitignore
+.superpowers
+.venv*
+venv*
+build*
+*.egg-info
+instance
+__pycache__
+*.pyc
+docker
+docs
+resources

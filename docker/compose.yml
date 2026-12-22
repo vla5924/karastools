@@ -1,0 +1,29 @@
+name: karas
+
+services:
+  karas:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    restart: unless-stopped
+    expose:
+      - "5924"
+    ports:
+      - "127.0.0.1:5924:5924"
+
+  cloudpub:
+    image: cloudpub/cloudpub:latest-arm64
+    restart: unless-stopped
+    environment:
+      TOKEN: ${CLOUDPUB_TOKEN:?Set CLOUDPUB_TOKEN in docker/.env}
+      HTTP: karas:5924
+    command: run
+    env_file:
+      - .env
+    volumes:
+      - cloudpub_config:/home/cloudpub
+    depends_on:
+      - karas
+
+volumes:
+  cloudpub_config:

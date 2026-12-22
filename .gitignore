@@ -4,5 +4,7 @@ venv*/
 /build*
 *.pyc
 *.env
+docker/.env
 /*.egg-info/
 instance/
+docs/superpowers/

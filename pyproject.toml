@@ -7,11 +7,11 @@ name = "karastools"
 description = "Karas Tools 🐟"
 readme = "README.md"
 dynamic = ["version"]
-dependencies = ["requests"]
+dependencies = ["requests", "Flask"]
 
 [project.optional-dependencies]
 dev = ["yapf", "isort"]
-tools = ["Flask", "tabulate"]
+tools = ["tabulate"]
 
 [project.scripts]
 gdebus = "karastools.tools.gdebus:main"
